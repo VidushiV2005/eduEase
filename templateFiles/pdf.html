@@ -1,0 +1,763 @@
+<div ng-controller="pdfController as pdfCtrl" style="font-family: 'Poppins', sans-serif;background-color: #0a0a0a; min-height: 100vh;">
+    <nav class="navbar navbar-expand-lg fixed-top mb-5" style="background: #111111,;
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15); 
+    margin: 0; 
+    width: 100%; 
+    padding: 20px 40px;
+    transition: all 0.3s ease;">
+        <div class="container-fluid" style="max-width: 1600px; margin: 0 auto;">
+            <a class="navbar-brand d-flex align-items-center" href="#" style="font-family: 'Archivo Black', sans-serif; 
+                transition: all 0.3s ease;
+                padding: 8px 15px;
+                border-radius: 12px;
+                margin-right: 40px;">
+                <img src="/assets/eduLogo.png" alt="EDUEASE Logo" style="height: 60px; width: 200px;margin-left: -30px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                style="border: none; 
+                padding: 8px 12px; 
+                border-radius: 10px;
+                transition: all 0.3s ease;
+                background-color: rgba(185, 131, 255, 0.1);
+                color: #ffffff;">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="gap: 10px;">
+                    <li class="nav-item">
+                        <a class="nav-link px-4" ui-sref="landing" style="color: #ffffff; 
+                            font-weight: 500; 
+                            font-size: 16px;
+                            padding: 12px 20px;
+                            border-radius: 10px;
+                            transition: all 0.3s ease;
+                            position: relative;
+                            overflow: hidden;">
+                            Home
+                            <span style="position: absolute;
+                                bottom: 0;
+                                left: 50%;
+                                width: 0;
+                                height: 3px;
+                                background-color: #B983FF;
+                                transition: all 0.3s ease;
+                                transform: translateX(-50%);"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-4" href="#" style="color: #ffffff; 
+                            font-weight: 500; 
+                            font-size: 16px;
+                            padding: 12px 20px;
+                            border-radius: 10px;
+                            transition: all 0.3s ease;
+                            position: relative;
+                            overflow: hidden;">
+                            Chat with PDF
+                            <span style="position: absolute;
+                                bottom: 0;
+                                left: 50%;
+                                width: 0;
+                                height: 3px;
+                                background-color: #B983FF;
+                                transition: all 0.3s ease;
+                                transform: translateX(-50%);"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-4" ui-sref="flash" style="color: #ffffff; 
+                            font-weight: 500; 
+                            font-size: 16px;
+                            padding: 12px 20px;
+                            border-radius: 10px;
+                            transition: all 0.3s ease;
+                            position: relative;
+                            overflow: hidden;">
+                            Flashcards
+                            <span style="position: absolute;
+                                bottom: 0;
+                                left: 50%;
+                                width: 0;
+                                height: 3px;
+                                background-color: #B983FF;
+                                transition: all 0.3s ease;
+                                transform: translateX(-50%);"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link px-4" ui-sref="career" style="color: #ffffff; 
+                            font-weight: 500; 
+                            font-size: 16px;
+                            padding: 12px 20px;
+                            border-radius: 10px;
+                            transition: all 0.3s ease;
+                            position: relative;
+                            overflow: hidden;">
+                            Career
+                            <span style="position: absolute;
+                                bottom: 0;
+                                left: 50%;
+                                width: 0;
+                                height: 3px;
+                                background-color: #B983FF;
+                                transition: all 0.3s ease;
+                                transform: translateX(-50%);"></span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex gap-3">
+                    <a ui-sref="login">
+                        <button class="btn" style="border: 2px solid #B983FF; 
+                        color: #ffffff; 
+                        border-radius: 12px; 
+                        padding: 12px 28px;
+                        font-weight: 500;
+                        letter-spacing: 0.5px;
+                        transition: all 0.3s ease;
+                        background: transparent;">
+                        Login
+                    </button>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav><br><br><br><br><br>
+    
+    <section class="min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #111111, #2A0944);">
+        <div class="container py-4">
+            <!-- Header Section -->
+            <div class="text-center mb-4">
+                <h1 class="display-2 fw-bold text-white mb-3 animate__animated animate__fadeInUp">
+                    EDUEASE
+                </h1>
+                <p class="fs-5 text-center mx-auto mb-4 animate__animated animate__fadeIn" style="max-width: 700px; color: #B983FF;">
+                    Chat with your PDFs using our intelligent system. Upload, analyze, and interact with your documents in a whole new way.
+                </p>
+            </div>
+    
+            <div class="row justify-content-center mt-5">
+                <div class="col-12 col-xl-10">
+                    <div class="card border-0 shadow-lg" style="background-color: #1a1625; border-radius: 16px;">
+                        <div class="row g-0">
+                            <!-- PDF Upload Section -->
+                            <div class="col-md-4 border-end" style="border-color: #2d2640 !important;">
+                                <div class="p-3">
+                                    <div class="text-center mb-5">
+                                        <i class="bi bi-cloud-arrow-up fs-1 mb-2" style="color: #8a5bff;"></i>
+                                        <h3 class="text-white fs-4 mb-1">Upload your PDFs</h3>
+                                        <p class="text-white small">Select files to start chatting</p>
+                                    </div>
+    
+                                    <form ng-submit="pdfCtrl.uploadDocs()" id="form" enctype="multipart/form-data">
+                                        <div class="mb-4">
+                                            <label class="form-label small text-start d-block" style="color: #e0d9ff;">Primary PDF</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="file" 
+                                                       class="form-control form-control-sm"
+                                                       style="background-color: #2d2640; border-color: #4a4159; color: #e0d9ff; font-size: 0.875rem;"
+                                                       id="primaryPdf"
+                                                       accept=".pdf"
+                                                       onchange="angular.element(this).scope().pdfCtrl.file(this)"
+                                                       required>
+                                            </div>
+                                        </div>
+    
+                                        <div class="mb-4">
+                                            <label class="form-label small text-start d-block" style="color: #e0d9ff;">Additional PDF (Optional)</label>
+                                            <div class="input-group input-group-sm">
+                                                <input type="file"
+                                                       class="form-control form-control-sm"
+                                                       style="background-color: #2d2640; border-color: #4a4159; color: #e0d9ff; font-size: 0.875rem;"
+                                                       id="secondaryPdf"
+                                                       accept=".pdf"
+                                                       onchange="angular.element(this).scope().pdfCtrl.files(this)">
+                                            </div>
+                                        </div>
+    
+                                        <button type="submit" class="btn btn-sm w-100 mb-4 d-flex align-items-center justify-content-center gap-2" 
+                                                style="background: linear-gradient(135deg, #8a5bff 0%, #6c3bef 100%); color: white; padding: 0.5rem;">
+                                            <i class="bi bi-upload"></i>
+                                            <span class="small">Upload PDFs</span>
+                                        </button>
+                                    </form>
+    
+                                    <button ng-click="pdfCtrl.downloadChat()" 
+                                            class="btn btn-sm w-100 d-flex align-items-center justify-content-center gap-2"
+                                            style="background-color: #2d2640; border: 1px solid #4a4159; color: #e0d9ff; padding: 0.5rem;">
+                                        <i class="bi bi-download"></i>
+                                        <span class="small">Download Chat History As PDF</span>
+                                    </button>
+                                </div>
+                            </div>
+    
+                            <!-- Chat Section -->
+                            <div class="col-md-8">
+                                <div class="d-flex flex-column h-100 p-3">
+                                    <!-- Messages Container -->
+                                    <div id="messagesContainer" class="flex-grow-1 mb-3 p-3" 
+                                         style="background-color: #231f33; border-radius: 12px; overflow-y: auto; height: 550px;">
+                                        
+                                        <!-- Empty State -->
+                                        <div class="text-center" ng-if="!pdfCtrl.messages.length">
+                                            <div class="py-4">
+                                                <i class="bi bi-robot fs-1 mb-2" style="color: #8a5bff;"></i>
+                                                <h5 class="text-white fs-6 mb-2">Ready to Chat!</h5>
+                                                <p class="text-muted small">Upload a PDF and start asking questions</p>
+                                            </div>
+                                        </div>
+    
+                                        <!-- Messages -->
+                                        <div ng-repeat="message in pdfCtrl.messages" 
+                                             class="mb-3 animate__animated animate__fadeIn">
+                                            <div ng-if="message.type === 'user'" 
+                                                 class="d-flex justify-content-end align-items-end gap-2">
+                                                <div class="p-2 rounded-3" 
+                                                     style="background: linear-gradient(135deg, #8a5bff 0%, #6c3bef 100%); color: white; max-width: 80%; border-radius: 12px 12px 0 12px !important;">
+                                                    <p class="mb-0 small">{{message.answer}}</p>
+                                                </div>
+                                                <i class="bi bi-person-circle fs-5" style="color: #8a5bff;"></i>
+                                            </div>
+                                            <div ng-if="message.type === 'assistant'" 
+                                                 class="d-flex justify-content-start align-items-end gap-2">
+                                                <i class="bi bi-robot fs-5" style="color: #8a5bff;"></i>
+                                                <div class="p-2 rounded-3" 
+                                                     style="background-color: #2d2640; color: #e0d9ff; max-width: 80%; border-radius: 12px 12px 12px 0 !important;">
+                                                    <p class="mb-0 small">{{message.answer}}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+    
+                                    <!-- Chat Input -->
+                                    <form ng-submit="pdfCtrl.fetchResponses()" class="mt-auto">
+                                        <div class="input-group">
+                                            <input type="text" 
+                                                   class="form-control form-control-sm"
+                                                   style="background-color: #2d2640; border: 1px solid #4a4159; color: #e0d9ff; font-size: 0.875rem;"
+                                                   required 
+                                                   ng-model="pdfCtrl.question"
+                                                   placeholder="Type your question...">
+                                            <button type="submit" 
+                                                    class="btn btn-sm px-3"
+                                                    style="background: linear-gradient(135deg, #8a5bff 0%, #6c3bef 100%); color: white;">
+                                                <i class="bi bi-send"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="feature-section">
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+    
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+    
+            @keyframes gradientAnimation {
+                0% { background-position: 0% 50%; }
+                50% { background-position: 100% 50%; }
+                100% { background-position: 0% 50%; }
+            }
+    
+            @keyframes cardHover {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.03); }
+                100% { transform: scale(1); }
+            }
+    
+            .feature-section {
+                background: linear-gradient(135deg, #a377dc, #8a4fff, #6a3aff);
+                background-size: 400% 400%;
+                min-height: 100vh;
+                padding: 120px 0;
+                position: relative;
+                overflow: hidden;
+                animation: gradientAnimation 15s ease infinite;
+                display: flex;
+                align-items: center;
+            }
+    
+            .feature-title {
+                text-align: center;
+                color: #ffffff;
+                font-size: 48px;
+                font-weight: 700;
+                max-width: 900px;
+                margin: 0 auto 80px;
+                opacity: 0;
+                transform: translateY(20px);
+                animation: fadeInUp 0.8s ease forwards 0.2s;
+                text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            }
+    
+            .feature-card {
+                background: rgba(0, 0, 0, 0.8);
+                border-radius: 24px;
+                padding: 40px;
+                height: 100%;
+                transition: all 0.4s ease;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+                border: 1px solid rgba(185, 131, 255, 0.2);
+                opacity: 0;
+                transform: translateY(20px);
+            }
+    
+            .feature-card:hover {
+                transform: translateY(-10px) scale(1.05);
+                box-shadow: 0 30px 70px rgba(0,0,0,0.15);
+            }
+    
+            .feature-card-gradient {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, #B983FF, #9B5CF7);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.4s ease;
+            }
+    
+            .feature-card:hover .feature-card-gradient {
+                transform: scaleX(1);
+            }
+    
+            .feature-icon {
+                font-size: 48px;
+                color: #B983FF;
+                margin-bottom: 25px;
+                display: block;
+                transition: transform 0.3s ease;
+            }
+    
+            .feature-card:hover .feature-icon {
+                transform: rotate(360deg);
+            }
+    
+            .feature-heading {
+                color: white;
+                font-family: 'Archivo Black', sans-serif;
+                margin-bottom: 15px;
+                transition: color 0.3s ease;
+            }
+    
+            .feature-card:hover .feature-heading {
+                color: #B983FF;
+            }
+    
+            .feature-description {
+                color: #d1d1d1;
+                font-size: 16px;
+                line-height: 1.8;
+                transition: color 0.3s ease;
+            }
+    
+            .feature-card:first-child { animation: fadeInUp 0.6s ease forwards 0.3s; }
+            .feature-card:nth-child(2) { animation: fadeInUp 0.6s ease forwards 0.4s; }
+            .feature-card:last-child { animation: fadeInUp 0.6s ease forwards 0.5s; }
+        </style>
+        <div class="container" style="max-width: 1400px; margin: 0 auto; padding: 0 30px;">
+            <h1 class="feature-title">
+                Discover Powerful Tools Designed to Enhance Your Learning Experience
+            </h1>
+
+            <div class="row g-5 justify-content-center">
+                <!-- Feature Card 1: PDF Upload -->
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-gradient"></div>
+                        <i class="bi bi-cloud-upload feature-icon"></i>
+                        <h3 class="feature-heading fw-bold">PDF Upload</h3>
+                        <p class="feature-description">
+                            Seamless drag and drop interface for uploading PDFs. Advanced support for multiple file uploads, enabling comprehensive and efficient learning experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 2: Smart Chat -->
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-gradient"></div>
+                        <i class="bi bi-chat-square-text feature-icon"></i>
+                        <h3 class="feature-heading fw-bold">Smart Chat</h3>
+                        <p class="feature-description">
+                            Intelligent conversational interface powered by advanced AI. Ask complex questions and receive precise, context-aware responses directly from your PDF content.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Feature Card 3: Easy Navigation -->
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-card-gradient"></div>
+                        <i class="bi bi-compass feature-icon"></i>
+                        <h3 class="feature-heading fw-bold">Smart Navigation</h3>
+                        <p class="feature-description">
+                            Intuitive document exploration with advanced search capabilities. Quickly locate and access specific information with intelligent, context-based searching.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black text-white pt-5 pb-3 mt-5" style="background-color: #0a0a0a;">
+        <div class="container">
+            <div class="row">
+                <!-- Brand and Navigation -->
+                <div class="col-md-3 mb-4">
+                    <span class="d-block mb-4" style="font-family: 'Archivo Black', sans-serif; font-size: 28px; background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">EDUEASE</span>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Resources</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Blogs</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Features -->
+                <div class="col-md-3 mb-4">
+                    <h3 class="h5 mb-4 fw-semibold" style="color: #6a11cb;">Features</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="chat-with-pdf.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Chat with PDF</a></li>
+                        <li class="mb-2"><a href="smart-flashcards.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Smart Flashcards</a></li>
+                        <li class="mb-2"><a href="interactive-quizzes.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Interactive Quizzes</a></li>
+                        <li class="mb-2"><a href="study-planner.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Study Planner</a></li>
+                        <li class="mb-2"><a href="concept-mapping.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Concept Mapping</a></li>
+                    </ul>
+                </div>
+                
+                <!-- More Features -->
+                <div class="col-md-3 mb-4">
+                    <h3 class="h5 mb-4 fw-semibold" style="color: #6a11cb;">More Features</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="expert-blogs.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Blogs and Articles</a></li>
+                        <li class="mb-2"><a href="gamified-learning.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Gamified Learning</a></li>
+                        <li class="mb-2"><a href="live-collaboration.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Live Collaboration</a></li>
+                        <li class="mb-2"><a href="progress-insights.html" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Progress Insights</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Help & Support -->
+                <div class="col-md-3 mb-4">
+                    <h3 class="h5 mb-4 fw-semibold" style="color: #6a11cb;">Help & Support</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">FAQs</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Support Center</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Terms of Service</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="text-white text-decoration-none opacity-75 hover:opacity-100 transition">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Social Media Icons -->
+            <div class="row justify-content-center mt-4 pt-4 border-top border-secondary">
+                <div class="col-auto">
+                    <a href="#" class="text-white mx-2" style="font-size: 1.5rem;"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-white mx-2" style="font-size: 1.5rem;"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-white mx-2" style="font-size: 1.5rem;"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-white mx-2" style="font-size: 1.5rem;"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="text-center pt-4 mt-2">
+                <p class="mb-0 text-white">&copy; 2025 EduEase. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            h2 {
+                font-size: 36px !important;
+            }
+            
+            .col-md-4 > div {
+                margin-bottom: 20px;
+            }
+        }
+
+.navbar {
+        animation: slideDown 0.5s ease forwards;
+    }
+
+    .navbar-brand:hover {
+        background-color: rgba(185, 131, 255, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .nav-link:hover {
+        background-color: rgba(185, 131, 255, 0.1);
+    }
+
+    .nav-link:hover span {
+        width: 80% !important;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn:active {
+        transform: translateY(1px);
+    }
+
+    button.btn:first-of-type:hover {
+        background-color: #9b5cf7;
+        box-shadow: 0 6px 20px rgba(185, 131, 255, 0.3);
+    }
+
+    button.btn:last-of-type:hover {
+        background-color: rgba(185, 131, 255, 0.1);
+    }
+
+    @media (max-width: 991px) {
+        .navbar-collapse {
+            background: white;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .navbar-nav {
+            gap: 5px !important;
+        }
+        
+        .d-flex {
+            margin-top: 15px;
+        }
+        
+        .btn {
+            width: 100%;
+        }
+    }
+        @keyframes slideDown {
+        from {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .col-md-4 > div:hover {
+            transform: translateY(-10px);
+            border-color: #B983FF;
+            box-shadow: 0 10px 30px rgba(185, 131, 255, 0.15);
+        }
+
+        .col-md-4 > div:hover > div {
+            transform: scaleX(1);
+        }
+
+        /* Icon hover animation */
+        .bi {
+            transition: transform 0.4s ease;
+        }
+
+        .col-md-4 > div:hover .bi {
+            transform: scale(1.1);
+        }
+
+        /* Upload container hover effect */
+        .mx-auto:hover img {
+            transform: scale(1.05);
+        }
+
+        .mx-auto > div:hover {
+            border-color: #2A0944;
+            background: rgba(185, 131, 255, 0.05);
+        }
+
+        /* Feature tags hover effect */
+        .d-flex span:hover {
+            background: rgba(185, 131, 255, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</div>
+
+    <style>
+        .chat-interface-container {
+            transition: all 0.3s ease;
+        }
+        .upload-section {
+            background-color: #231f33;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-upload-container {
+            background-color: #2d2640;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px dashed #4a4159;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-upload-container:hover {
+            border-color: #8a5bff;
+            background-color: rgba(45, 38, 64, 0.8);
+            transform: translateY(-5px);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: #8a5bff;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: #e0d9ff;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-input {
+            background-color: #2d2640;
+            border: 1px solid #4a4159;
+            color: #e0d9ff;
+            border-radius: 8px;
+            padding: 10px;
+            padding-left: 35px;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .file-input:hover {
+            border-color: #8a5bff;
+        }
+
+        .file-input:focus {
+            border-color: #8a5bff;
+            box-shadow: 0 0 0 0.25rem rgba(138, 91, 255, 0.25);
+            outline: none;
+        }
+
+        .upload-button {
+            background: linear-gradient(135deg, #8a5bff 0%, #6c3bef 100%);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(138, 91, 255, 0.3);
+        }
+
+        .pdf-preview {
+            transition: all 0.3s ease;
+        }
+
+        .upload-container:hover .pdf-preview {
+            transform: rotate(0deg) translateY(-10px);
+        }
+
+        .message {
+            opacity: 0;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #messagesContainer::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        #messagesContainer::-webkit-scrollbar-track {
+            background: #2d2640;
+            border-radius: 3px;
+        }
+
+        #messagesContainer::-webkit-scrollbar-thumb {
+            background: #8a5bff;
+            border-radius: 3px;
+        }
+
+        .form-control:focus {
+            background-color: #2d2640;
+            border-color: #8a5bff;
+            box-shadow: 0 0 0 0.25rem rgba(138, 91, 255, 0.25);
+            color: #e0d9ff;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(138, 91, 255, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .upload-container:hover {
+            border-color: #8a5bff;
+        }
+    </style>
+</div>
+
